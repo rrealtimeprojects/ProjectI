@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { fromEvent, merge, Subscription, timer } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
-import { AssignmentService } from './assignement.service';
+import {AssignmentService} from './assignment.service';
 
 @Injectable({
   providedIn: 'root',

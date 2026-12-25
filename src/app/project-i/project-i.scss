@@ -1,0 +1,104 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1 1 0%;
+  min-width: 0;
+  margin-left: 250px;
+  transition: margin-left 0.2s ease-in-out;
+  background-color: #f4f6f7;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &-inner {
+    padding: 1.5rem clamp(1rem, 3vw, 2.2rem);
+    max-width: 1900px;
+    margin: 0 auto;
+  }
+
+  &-expanded {
+    margin-left: 50px;
+  }
+}
+
+.sidebar-toggle-btn {
+  position: absolute;
+  top: 3.7rem;
+  left: 225px; // Default position when sidebar is expanded
+  background-color: #1c7dde;
+  border: none;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1001;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #4c92d8;
+  }
+
+  &.sidebar-collapsed {
+    left: 30px; // Position when sidebar is collapsed
+  }
+
+  .mobile-toggle-icon {
+    display: none;
+  }
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .app-container {
+    display: block;
+  }
+
+  .content,
+  .content-expanded {
+    height: 100%;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .content-inner {
+    padding: 4.5rem 1rem 1.5rem;
+  }
+
+  .sidebar-toggle-btn,
+  .sidebar-toggle-btn.sidebar-collapsed {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-radius: 0.5rem;
+  }
+
+  .sidebar-toggle-btn .desktop-toggle-icon {
+    display: none;
+  }
+
+  .sidebar-toggle-btn .mobile-toggle-icon {
+    display: inline-block;
+  }
+
+  .sidebar-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(15 23 42 / 45%);
+  }
+}

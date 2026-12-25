@@ -1,1 +1,53 @@
-<app-login />
+<div class="app-container">
+
+  <div class="position-relative">
+
+    <app-sidenav
+      [isSidebarCollapsed]="isSidebarCollapsed"
+      [isMobileOpen]="isMobileSidebarOpen"
+      (sidebarToggle)="onSidebarToggle()">
+    </app-sidenav>
+
+    <button
+      type="button"
+      class="sidebar-toggle-btn"
+      [class.sidebar-collapsed]="isSidebarCollapsed"
+      aria-controls="project-navigation"
+      [attr.aria-expanded]="isNavigationExpanded"
+      aria-label="Toggle navigation"
+      (click)="onSidebarToggle()">
+
+      <i
+        [class]="isSidebarCollapsed
+          ? 'desktop-toggle-icon fas fa-arrow-right'
+          : 'desktop-toggle-icon fas fa-arrow-left'">
+      </i>
+      <i
+        [class]="isMobileSidebarOpen
+          ? 'mobile-toggle-icon fas fa-xmark'
+          : 'mobile-toggle-icon fas fa-bars'">
+      </i>
+
+    </button>
+
+    <button
+      type="button"
+      class="sidebar-backdrop"
+      aria-label="Close navigation"
+      [hidden]="!isMobileSidebarOpen"
+      (click)="closeMobileSidebar()">
+    </button>
+
+  </div>
+
+  <main
+    class="content"
+    [class.content-expanded]="isSidebarCollapsed">
+
+    <div class="content-inner">
+     <app-header />
+    </div>
+
+  </main>
+
+</div>

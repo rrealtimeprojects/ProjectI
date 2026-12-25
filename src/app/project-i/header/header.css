@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.header-container {
+  align-items: flex-start;
+  display: flex;
+  gap: 1.25rem;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.header-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header-info h1 {
+  color: #000;
+  font-family: 'open-sans', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.35rem;
+}
+
+.header-info p {
+  color: #000;
+  font-family: 'open-sans', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.header-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.header-actions > app-multidatepicker {
+  display: block;
+  min-width: 0;
+}
+
+.header-actions > button {
+  align-items: center;
+  background: #5da533;
+  border: 0;
+  border-radius: 0.625rem;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-family: 'open-sans', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .header-container {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .header-actions {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .header-actions > app-multidatepicker,
+  .header-actions > button {
+    width: 100%;
+  }
+}

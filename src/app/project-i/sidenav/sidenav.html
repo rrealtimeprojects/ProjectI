@@ -1,0 +1,78 @@
+<div
+  id="project-navigation"
+  class="project-sidebar"
+  [class.project-sidebar-collapsed]="isSidebarCollapsed"
+  [class.project-sidebar-mobile-open]="isMobileOpen">
+
+  <div class="project-sidebar-header">
+    <a href="#" class="project-sidebar-logo">
+      {{ isSidebarCollapsed ? 'I' : 'Project -I' }}
+    </a>
+  </div>
+
+  <div class="project-sidebar-menu">
+    <ul>
+
+      @for (item of menuItems; track item.label) {
+
+        <li class="project-sidebar-menu-item">
+
+          <a
+            href="#"
+            class="project-sidebar-item"
+            [class.has-children]="!!item.children"
+            [class.menu-item-active]="item.isOpen"
+            (click)="$event.preventDefault(); toggleMenuItem(item)"
+          >
+
+            <i [class]="item.icon"></i>
+
+            <span class="project-sidebar-item-text">
+              {{ item.label }}
+            </span>
+
+            @if (item.children && !isSidebarCollapsed) {
+              <i
+                class="fas fa-chevron-down project-sidebar-item-arrow"
+                [class.rotated]="item.isOpen"
+              ></i>
+            }
+
+          </a>
+
+          @if (item.children && !isSidebarCollapsed && item.isOpen) {
+
+            <ul class="project-sidebar-submenu">
+
+              @for (child of item.children; track child.label) {
+
+                <li>
+                  <a
+                    href="#"
+                    class="project-sidebar-item project-sidebar-subitem"
+                    (click)="$event.preventDefault()"
+                  >
+
+                    <i [class]="child.icon"></i>
+
+                    <span class="project-sidebar-item-text">
+                      {{ child.label }}
+                    </span>
+
+                  </a>
+                </li>
+
+              }
+
+            </ul>
+
+          }
+
+        </li>
+
+      }
+
+    </ul>
+  </div>
+
+</div>

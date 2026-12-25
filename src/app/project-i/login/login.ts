@@ -1,17 +1,15 @@
 import { Component, Inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ChangeDetectorRef } from '@angular/core'
-
-import { MatIconModule } from '@angular/material/icon';
+import { ChangeDetectorRef } from '@angular/core';
 import { LoginService } from '../../services/login.service';
-import { idleService } from '../../services/idle.service';
+import { IdleTimeoutService } from '../../services/idle-timeout.service';
 
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, MatIconModule],
+  imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -36,9 +34,9 @@ export class Login {
 
   constructor(
     @Inject(LoginService) private loginService: LoginService,
-    private idleService: idleService,   
+    @Inject(IdleTimeoutService) private idleService: IdleTimeoutService,
     private cdr: ChangeDetectorRef,
-    private router: Router
+    @Inject(Router) private router: Router
   ) { }
 
 
@@ -118,6 +116,8 @@ export class Login {
                 })
                 .catch(err => {
                   console.error('Navigation Error:', 'Credentials are invalid or server error occurred', err);
+                  this.isLoading = false;
+                  this.cdr.detectChanges();
                 });
 
             });
@@ -143,9 +143,9 @@ export class Login {
             if (error.status === 401) {
               this.errorMessage = 'Invalid email or password';
             } else if (error.status === 0) {
-              this.errorMessage = 'Unable to connect to server';
+              this.errorMessage = 'Invalid email or password';
             } else {
-              this.errorMessage = 'Server error occurred';
+              this.errorMessage = 'Invalid email or password';
             }
             this.cdr.detectChanges();
           });

@@ -12,6 +12,7 @@
   "private": true,
   "packageManager": "npm@11.20.0",
   "dependencies": {
+    "@angular/aria": "22.3.4",
     "@angular/cdk": "^22.3.4",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
@@ -22,6 +23,12 @@
     "@angular/platform-server": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@angular/ssr": "^22.3.2",
+    "@coreui/angular": "^5.7.48",
+    "@coreui/coreui": "^5.10.0",
+    "@coreui/icons": "^3.1.0",
+    "@coreui/icons-angular": "^5.7.48",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "bootstrap": "^5.3.9",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
